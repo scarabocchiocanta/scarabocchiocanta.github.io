@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scarabocchio canta</title>
+<meta name="description" content="Scarabocchio è un disegno nato sul margine di un quaderno che canta le canzoni dei suoi cantanti preferiti. Guarda i video, chiedi una canzone o sostieni il progetto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#141414;--bg2:#1c1b19;--ink:#e4dccb;--mute:#b3ab9b;--red:#b5161c;--red2:#d63a2f;--amb:#e3b779;--blu:#7fa6c9;--line:#e4dccb33}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Patrick Hand",system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(60% 50% at 0% 20%,#e0893c22,transparent 70%),radial-gradient(50% 45% at 100% 70%,#3a5a7a2e,transparent 70%);z-index:0}
+main,header,footer{position:relative;z-index:1}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,6vw,54px)}h2{font-size:clamp(28px,4.4vw,42px)}h3{font-size:22px}
+p{margin:0 0 1em;max-width:62ch}
+a{color:var(--ink)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+header{position:sticky;top:0;background:#141414ee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;flex-wrap:wrap}
+.logo{font-family:Fraunces,serif;font-size:21px;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo i{width:12px;height:12px;border-radius:50%;background:var(--red);display:inline-block}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;padding:10px 12px;border-radius:8px;color:var(--mute);font-size:17px}
+nav a[aria-current=page]{color:var(--ink);background:#ffffff10;box-shadow:inset 0 -2px 0 var(--red)}
+.page{display:none;padding:clamp(28px,5vw,64px) 0 72px}
+.page.on{display:block;animation:in .6s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.lead{font-size:20px;color:var(--mute)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:10px;font:inherit;font-size:18px;text-decoration:none;cursor:pointer;border:1.5px solid var(--ink);background:transparent;color:var(--ink)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn:hover{filter:brightness(1.12)}
+.btn:focus-visible,nav a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--amb);outline-offset:2px}
+.scene{aspect-ratio:5/4;width:100%;border-radius:16px;background:#101010;border:1px solid var(--line);overflow:hidden}
+.scene svg{width:100%;height:100%;display:block}
+.thread{stroke-dasharray:420;stroke-dashoffset:420;animation:draw 3.2s .4s ease forwards,sway 5s 3.6s ease-in-out infinite alternate}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes sway{to{d:path("M178 268 C 230 330, 290 210, 342 262")}}
+.breath{animation:br 6s ease-in-out infinite alternate;transform-origin:50% 80%}
+@keyframes br{to{transform:scale(1.025) rotate(-.4deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.thread{stroke-dashoffset:0}}
+.band{margin-top:56px;padding-top:36px;border-top:1px solid var(--line)}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:18px}
+.idcard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;font-size:18px}
+.idcard dt{color:var(--mute)}.idcard dd{margin:0}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+.motto{font-family:Fraunces,serif;font-size:clamp(26px,4vw,36px);border-left:3px solid var(--red);padding:6px 0 6px 18px;margin:36px 0;max-width:24ch}
+details.art{border:1px solid var(--line);border-radius:14px;background:var(--bg2);margin-bottom:14px}
+details.art>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:16px 18px;min-height:64px}
+details.art>summary::-webkit-details-marker{display:none}
+.av{width:42px;height:42px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:Fraunces,serif;font-size:20px;background:#ffffff0d;border:1.5px solid var(--red);color:var(--ink)}
+.art summary b{font-family:Fraunces,serif;font-weight:400;font-size:22px}
+.art summary span{color:var(--mute);margin-left:auto;font-size:16px;white-space:nowrap}
+.art summary::after{content:"+";font-size:26px;color:var(--red2);width:20px;text-align:center}
+.art[open] summary::after{content:"–"}
+.songs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;padding:0 18px 18px}
+.song h3{font-size:20px;margin:10px 0 4px}
+.vid{position:relative;aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:#0c0c0c;border:1px solid var(--line)}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.play{position:absolute;inset:0;width:100%;border:0;background:radial-gradient(circle at 50% 45%,#2a2622,#0c0c0c 70%);color:var(--ink);cursor:pointer;display:grid;place-items:center;font:inherit}
+.play svg{width:64px;height:64px}
+.play em{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-style:normal;color:var(--mute);font-size:15px}
+.ext{font-size:15px;color:var(--mute)}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0 36px;padding:0;list-style:none}
+.steps li{counter-increment:s;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:18px}
+.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-family:Fraunces,serif;margin-bottom:8px}
+.form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+label{display:block;margin:0 0 14px;font-size:17px}
+input,textarea{display:block;width:100%;margin-top:6px;font:inherit;font-size:17px;color:var(--ink);background:#0f0f0f;border:1px solid #e4dccb55;border-radius:10px;padding:12px 14px;min-height:48px}
+textarea{min-height:96px;resize:vertical}
+.note{background:#0f0f0f;border:1.5px dashed var(--red2);border-radius:14px;padding:18px;white-space:pre-wrap;font-size:18px;min-height:120px}
+.hint{color:var(--mute);font-size:15px}
+.ok{color:var(--amb);font-size:16px;min-height:1.4em}
+.big{font-family:Fraunces,serif;font-size:clamp(40px,7vw,64px);color:var(--ink);line-height:1}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mute);font-size:16px}
+footer .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
+footer a{color:var(--ink)}
+@media(max-width:820px){.hero,.form{grid-template-columns:1fr}.steps{grid-template-columns:1fr}}
+@media(max-width:600px){.facts{grid-template-columns:1fr}.songs{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 12px 14px}.song h3{font-size:17px}.play svg{width:48px;height:48px}nav a{padding:10px 9px;font-size:16px}.art summary span{display:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap bar">
+  <a class="logo" href="#home"><i></i>Scarabocchio canta</a>
+  <nav aria-label="Menu">
+   <a href="#home">Home</a><a href="#chi-e">Chi è</a><a href="#canzoni">Canzoni</a><a href="#richiedi">Richiedi</a><a href="#sostieni">Sostienimi</a>
+  </nav>
+ </div>
+</header>
+
+<main class="wrap">
+
+<section class="page" id="home">
+ <div class="hero">
+  <div>
+   <h1>Ogni canzone è un filo che unisce due fogli</h1>
+   <p class="lead">Sono Scarabocchio. Sono nato sul margine di un quaderno e canto le canzoni che mi hanno lasciato un segno, una metafora per ogni frase.</p>
+   <div class="btns"><a class="btn red" href="#richiedi">Chiedi una canzone · 20€</a><a class="btn" href="#sostieni">Sostienimi</a></div>
+  </div>
+  <div class="scene breath" role="img" aria-label="Due fogli di carta su una linea crema, uniti da un filo rosso">
+   <svg viewBox="0 0 520 416">
+    <defs>
+     <pattern id="righe" width="10" height="11" patternUnits="userSpaceOnUse"><line x1="0" y1="10" x2="10" y2="10" stroke="#9fb3c8" stroke-width="1" opacity=".55"/></pattern>
+     <pattern id="righeB" width="10" height="11" patternUnits="userSpaceOnUse"><line x1="0" y1="10" x2="10" y2="10" stroke="#3d5f8c" stroke-width="1" opacity=".7"/></pattern>
+     <radialGradient id="caldo" cx="0" cy=".3" r=".8"><stop offset="0" stop-color="#e0893c" stop-opacity=".28"/><stop offset="1" stop-color="#e0893c" stop-opacity="0"/></radialGradient>
+     <radialGradient id="freddo" cx="1" cy=".6" r=".8"><stop offset="0" stop-color="#3a5a7a" stop-opacity=".35"/><stop offset="1" stop-color="#3a5a7a" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="520" height="416" fill="#141414"/><rect width="520" height="416" fill="url(#caldo)"/><rect width="520" height="416" fill="url(#freddo)"/>
+    <g fill="#e4dccb" opacity=".35"><circle cx="60" cy="60" r="1.2"/><circle cx="430" cy="48" r="1"/><circle cx="300" cy="90" r="1.3"/><circle cx="470" cy="150" r="1"/><circle cx="120" cy="140" r="1"/><circle cx="220" cy="40" r="1"/></g>
+    <path d="M0 340 C 120 336, 200 344, 260 340 S 420 334, 520 340" fill="none" stroke="#e4dccb" stroke-width="4.5" stroke-linecap="round"/>
+    <g transform="translate(110 150)">
+     <ellipse cx="60" cy="190" rx="44" ry="6" fill="#000" opacity=".5"/>
+     <path d="M30 120 L90 120 L100 188 L20 188 Z" fill="#1a1a1a"/>
+     <rect x="8" y="0" width="104" height="122" rx="6" fill="#e9e1cf" transform="rotate(-4 60 60)"/>
+     <rect x="8" y="0" width="104" height="122" rx="6" fill="url(#righe)" transform="rotate(-4 60 60)"/>
+     <line x1="26" y1="2" x2="30" y2="122" stroke="#b5161c" stroke-width="2"/>
+     <path d="M42 54 q6 -5 12 0 M70 52 q6 -5 12 0" stroke="#1a1a1a" stroke-width="3" fill="none" stroke-linecap="round"/>
+     <path d="M54 84 q8 7 16 0" stroke="#1a1a1a" stroke-width="3" fill="none" stroke-linecap="round"/>
+     <path d="M47 62 q-4 9 0 12 q4 -3 0 -12z" fill="#b5161c"/>
+     <path d="M22 116 q40 18 82 -2 l2 12 q-40 18 -86 2z" fill="#b5161c"/>
+     <path d="M96 124 l14 34 l-10 2 l-12 -32z" fill="#b5161c"/>
+    </g>
+    <g transform="translate(300 156)">
+     <ellipse cx="60" cy="184" rx="42" ry="6" fill="#000" opacity=".5"/>
+     <path d="M30 116 L90 116 L98 182 L22 182 Z" fill="#22344d"/>
+     <rect x="10" y="0" width="100" height="118" rx="6" fill="#b9c6d3" transform="rotate(5 60 60)"/>
+     <rect x="10" y="0" width="100" height="118" rx="6" fill="url(#righeB)" transform="rotate(5 60 60)"/>
+     <path d="M40 56 q6 5 12 0 M68 58 q6 5 12 0" stroke="#22344d" stroke-width="3" fill="none" stroke-linecap="round"/>
+     <line x1="54" y1="84" x2="68" y2="85" stroke="#22344d" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <path class="thread" d="M178 268 C 230 300, 290 240, 342 262" fill="none" stroke="#b5161c" stroke-width="3" stroke-linecap="round"/>
+    <path d="M258 252 c-6 -9 -18 -2 -10 7 l10 9 l10 -9 c8 -9 -4 -16 -10 -7z" fill="#b5161c"/>
+   </svg>
+  </div>
+ </div>
+
+ <div class="band">
+  <div class="bar" style="min-height:0;margin-bottom:18px"><h2 style="margin:0">Le ultime uscite</h2><a class="btn" href="#canzoni">Tutte le canzoni</a></div>
+  <div class="songs" id="ultime" style="padding:0"></div>
+ </div>
+</section>
+
+<section class="page" id="chi-e">
+ <div class="hero">
+  <div>
+   <h1>Chi è Scarabocchio</h1>
+   <p>Sono nato sul margine di un quaderno, mentre qualcuno pensava ad altro. Una riga storta, poi due occhi, poi una lacrima rossa. Nessuno mi ha cancellato. Così ho cominciato a cantare.</p>
+   <p>Canto le canzoni degli altri a modo mio: con un foglio, una linea crema come terreno e un filo rosso che lega le persone. Ogni frase diventa una piccola scena, una metafora che si capisce anche senza audio.</p>
+   <p>Non sono un cantante vero. Sono uno scarabocchio. Ma se una canzone ti è rimasta addosso, forse posso cantarla anch'io.</p>
+  </div>
+  <div class="card">
+   <h3>Carta d'identità</h3>
+   <dl class="idcard">
+    <dt>Nome</dt><dd>Scarabocchio</dd>
+    <dt>Nato</dt><dd>sul margine di un quaderno a righe, durante una lezione noiosa</dd>
+    <dt>Materiale</dt><dd>carta, inchiostro e un po' di malinconia</dd>
+    <dt>Segni particolari</dt><dd>storto, una lacrima rossa che non va mai via, sciarpa rossa</dd>
+    <dt>Paura più grande</dt><dd>la gomma</dd>
+    <dt>Sogno nel cassetto</dt><dd>cantare a Sanremo senza farsi cancellare dalla giuria</dd>
+   </dl>
+  </div>
+ </div>
+ <div class="facts">
+  <div class="card"><h3>Si ridisegna ogni volta</h3><p>Quando canta non riesce mai a rifarsi uguale: in ogni video ha una riga diversa, un occhio un po' più giù. È il suo modo di cambiare con ogni canzone.</p></div>
+  <div class="card"><h3>Colleziona fili rossi</h3><p>Per ogni canzone finita tiene un filo rosso. Li annoda tutti insieme: un giorno spera di arrivarci fino a te.</p></div>
+ </div>
+ <p class="motto">"Ogni scarabocchio merita una canzone."</p>
+ <div class="btns"><a class="btn red" href="#canzoni">Ascolta le sue canzoni</a><a class="btn" href="#sostieni">Aiutalo a cantarne altre</a></div>
+</section>
+
+<section class="page" id="canzoni">
+ <h1>Le canzoni</h1>
+ <p class="lead">Divise per cantante. Tocca un nome per aprire le sue canzoni, poi premi play sul video.</p>
+ <div id="artisti" style="margin-top:24px"></div>
+</section>
+
+<section class="page" id="richiedi">
+ <h1>La tua canzone, cantata da Scarabocchio</h1>
+ <p class="lead">Scegli una canzone e Scarabocchio la trasforma in un video tutto suo, da regalare o da tenere. Costa 20€.</p>
+ <ol class="steps">
+  <li><h3>Prepara la nota</h3>Compila il modulo qui sotto: cantante, canzone e, se vuoi, una dedica.</li>
+  <li><h3>Paga 20€ su PayPal</h3>Copia la nota e incollala nel campo "aggiungi una nota" del pagamento.</li>
+  <li><h3>Ricevi il video</h3>Scarabocchio si mette al lavoro e ti manda il video appena è pronto.</li>
+ </ol>
+ <div class="form">
+  <form id="req" novalidate>
+   <label>Cantante *<input id="f-art" autocomplete="off" placeholder="Nayt"></label>
+   <label>Canzone *<input id="f-tit" autocomplete="off" placeholder="Punto d'incontro"></label>
+   <label>Il tuo nome o il tuo profilo Instagram *<input id="f-nom" autocomplete="off" placeholder="@giulia.r"></label>
+   <label>Dedica o storia (facoltativo)<textarea id="f-ded" placeholder="Per mia sorella, che la canta sempre in macchina"></textarea></label>
+   <p class="hint" id="f-err" role="alert"></p>
+  </form>
+  <div>
+   <h3>La tua nota per PayPal</h3>
+   <div class="note" id="nota" aria-live="polite">Compila il modulo e qui comparirà la nota da incollare su PayPal.</div>
+   <div class="btns"><button class="btn" type="button" id="copia">Copia la nota</button><a class="btn red" id="paga10" href="#">Paga 20€ con PayPal</a></div>
+   <p class="ok" id="copiato"></p>
+   <p class="hint">Se non vedi il campo per la nota su PayPal, scrivi cantante e canzone in DM a <a id="ig2" href="#">@scarabocchiocanta</a> dopo il pagamento.</p>
+  </div>
+ </div>
+</section>
+
+<section class="page" id="sostieni">
+ <div class="hero">
+  <div>
+   <h1>Aiutami a continuare a cantare</h1>
+   <p>Ogni video di Scarabocchio richiede ore: ascoltare la canzone, inventare una scena per ogni frase, disegnare, animare e montare. Lo faccio con passione, e con il tuo aiuto posso farne di più e meglio.</p>
+   <p>Con il tuo contributo pago gli strumenti che uso per creare i video e mi ritaglio il tempo per farne di nuovi.</p>
+  </div>
+  <div class="card">
+   <div class="big">A piacere</div>
+   <p class="hint" style="margin:8px 0 18px">Decidi tu quanto donare: l'importo lo scrivi su PayPal. Puoi pagare anche con carta, senza avere un conto PayPal.</p>
+   <a class="btn red" id="paga-libero" href="#" style="width:100%">Sostieni Scarabocchio</a>
+   <p class="hint" style="margin-top:12px">Ogni contributo è un filo rosso in più nella collezione di Scarabocchio.</p>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <div class="wrap">
+  <span>Scarabocchio canta · disegnato e animato a mano</span>
+  <span><a id="ig" href="#">Instagram</a> · <a id="tt" href="#">TikTok</a> · <a id="yt" href="#">YouTube</a></span>
+ </div>
+</footer>
+
+<script>
+{
+/* ===== DA PERSONALIZZARE ===== */
+const CONFIG = {
+  canzone: "https://www.paypal.com/ncp/payment/7DH24GVLR3A7C",    // pulsante PayPal "canzone su richiesta" da 20€
+  sostieni: "https://www.paypal.com/ncp/payment/K7PNP6RAWNQ52",   // pulsante PayPal "a piacere"
+  instagram: "https://www.instagram.com/scarabocchiocanta",
+  tiktok: "https://www.tiktok.com/@scarabocchiocanta",
+  youtube: "https://www.youtube.com/@scarabocchiocanta"
+};
+/* Canzoni: per aggiungerne una, copia una riga e metti l'ID del video su Google Drive
+   (il file deve essere condiviso con "chiunque abbia il link"). "data" è il giorno di uscita. */
+const D = id => `https://drive.google.com/file/d/${id}/view?usp=drivesdk`;
+const ARTISTI = [
+  { nome: "Marracash", canzoni: [
+    { titolo: "Happy End", drive: D("1Noa5bSWiSpFBq60UXeo_3wY8t7f1XHVH"), data: "2026-12-07" },
+    { titolo: "Pentothal", drive: D("15T2iJ5QdVc4K0_3aNjV11L9UNKMEyi_g"), data: "2026-11-28" },
+    { titolo: "Noi, loro, gli altri", drive: D("1kW1AbAHoYqvm1Ev1kQyo1u9AApcB-jFD"), data: "2026-11-26" },
+    { titolo: "Vittima", drive: D("1DHZ5bBSiG59abvtoVzY9nLWxSEns6z69"), data: "2026-11-25" },
+    { titolo: "Body parts", drive: D("1RWEhut6BFmmC_cjuMeHqjNWYKwxvTXDW"), data: "2026-11-24" },
+    { titolo: "Niente canzoni d'amore", drive: D("11cOd3hlzjFluyZnv_h63GJV3_ClpDpon"), data: "2026-11-21" },
+    { titolo: "Qualcosa in cui credere", drive: D("1prAUJ4B8bTdvk6OC4JiKzqXLi79I3VwW"), data: "2026-11-17" }
+  ]},
+  { nome: "22simba", canzoni: [
+    { titolo: "Fanculo", drive: D("1r3VuhzlJESjTXY8V5wT8eaKC2LC9Ranz"), data: "2026-11-25" }
+  ]},
+  { nome: "Vasco Rossi", canzoni: [
+    { titolo: "Sally", drive: D("1qCuJcMWMAYw86qe8JTtgnSK_Ghl-HZs9"), data: "2026-11-25" }
+  ]},
+  { nome: "Geolier", canzoni: [
+    { titolo: "Tutto è possibile", drive: D("1wFmCSgpi4oLWGJC1FWQSpjJODuXmJRcI"), data: "2026-11-24" }
+  ]},
+  { nome: "Angelina Mango", canzoni: [
+    { titolo: "Vita da adulti", drive: D("1xZN3UpYYwTd5efgZWyOPupinnoTp4AD4"), data: "2026-11-24" }
+  ]},
+  { nome: "Sfera Ebbasta", canzoni: [
+    { titolo: "Non guardarmi così", drive: D("1IEqK5qBFwxv4mbf0apwAgZs03JWcNdt1"), data: "2026-11-23" },
+    { titolo: "Comethe", drive: D("1gA8_QFEHsWrjNElII4ImxuuPgNca9ujC"), data: "2026-11-22" },
+    { titolo: "Lontano", drive: D("1ocZqnQtL3d-_ax4Rk1q9OgTis2UkB_9_"), data: "2026-11-14" }
+  ]},
+  { nome: "Ernia", canzoni: [
+    { titolo: "Per te", drive: D("14mPXQ-TdJ1-_H5JQE5TT3sMmQjYTKOzd"), data: "2026-11-22" },
+    { titolo: "Il gioco del silenzio", drive: D("1b7f5fHqMqjAgYz0VkWPkikmGuXZPDcEb"), data: "2026-11-15" },
+    { titolo: "Passerà", drive: D("1wvBUSYGJCBJgL4hUihBFQyEjCL-iqudD"), data: "2026-11-15" }
+  ]},
+  { nome: "Kid Yugi", canzoni: [
+    { titolo: "Davide e Golia", drive: D("17FhhWongJ7l1tvI0gruJPzMTCqte2YYP"), data: "2026-12-11" },
+    { titolo: "Tristano e Isotta", drive: D("1VaiZMtr_36HUuNW4ChtnxkOmsJcVvaTR"), data: "2026-12-02" },
+    { titolo: "Amelie", drive: D("1Ft3oM-gAazutJBK5QuSN9P4VbRJoFA6g"), data: "2026-12-01" },
+    { titolo: "Per te che lotto", drive: D("1HHSUBgaF0uFdANxWfc6SLhYySzWNhxOf"), data: "2026-11-21" },
+    { titolo: "Sentire la musica", drive: D("1T2RoMdLNFZBMtNJzhMyiPGOT5lxL_7vK"), data: "2026-11-19" }
+  ]},
+  { nome: "Luchè", canzoni: [
+    { titolo: "Star", drive: D("1MgVvbX_2VvoFf2y7bdzkPRr2Qx5g6WmT"), data: "2026-12-09" },
+    { titolo: "Labirinto", drive: D("17Ogd6ko5hRU2kF9Lk_4JfOemU6KY1Quz"), data: "2026-11-29" },
+    { titolo: "Prometto", drive: D("1BWSLDvhNZETsOhtVtfiW2qjnqUMUOpHv"), data: "2026-11-20" }
+  ]},
+  { nome: "Nayt", canzoni: [
+    { titolo: "Punto d'incontro", drive: D("1iI5SRIM0ftZ2s-lBai2trHTJyh8Hc8Lh"), data: "2026-11-20" },
+    { titolo: "Poter scegliere", drive: D("1B-V3YlFHA4f8drZsrWx__bKv5WD8BFFk"), data: "2026-11-19" }
+  ]},
+  { nome: "Madame", canzoni: [
+    { titolo: "Allucinazione", drive: D("1u4HRLKZOkDq5-rKitCSKSTjxixUrCYH3"), data: "2026-11-17" }
+  ]},
+  { nome: "Rkomi", canzoni: [
+    { titolo: "Cancelli di mezzanotte", drive: D("1IA3ZX5FPExScq12v40zKJdd4-vbtTHix"), data: "2026-11-17" }
+  ]},
+  { nome: "Silent Bob", canzoni: [
+    { titolo: "SAB (parte 2)", drive: D("1O_vuCerBXn8kz8cPQBx__nhqiFulUbTN"), data: "2026-12-10" },
+    { titolo: "SAB (parte 1)", drive: D("1PiBXs7vO0fQF0g8xBCtHkBFC2NjFoWUU"), data: "2026-12-08" }
+  ]},
+  { nome: "Tedua", canzoni: [
+    { titolo: "Blue", drive: D("1gmkqaYZv2OLRtiLoPGYNf202rfzVkbji"), data: "2026-12-01" }
+  ]},
+  { nome: "Rocco Hunt", canzoni: [
+    { titolo: "Se tornerai", drive: D("12LeEcdFJ3A23gxWf2yDQ3q_0PTw5NmAx"), data: "2026-11-30" }
+  ]},
+  { nome: "Emis Killa", canzoni: [
+    { titolo: "La mia malattia", drive: D("1UJTFRV6Kr-9p5t3psMGpJ81-pfzLfDv5"), data: "2026-11-29" }
+  ]},
+  { nome: "Gemitaiz", canzoni: [
+    { titolo: "Blue Sky", drive: D("1RE4itM_QSz_mfsfzrgz8mHB1_zkwdhxH"), data: "2026-11-28" },
+    { titolo: "Ciao baby", drive: D("1SQ8ki95Vfx-Cmj7VcogFCIgArf0ssXIv"), data: "2026-11-27" }
+  ]},
+  { nome: "Olly", canzoni: [
+    { titolo: "L'amore va (con Nigiotti)", drive: D("1ERyna8vzrcUnXmRwNMelmNJy5PeJPQsh"), data: "2026-11-15" },
+    { titolo: "Questa domenica", drive: D("16Z2gFv2nrxOe_59zWbaQsx9Ii9TUR_Fk"), data: "2026-11-14" }
+  ]}
+];
+/* ============================== */
+
+/* uscita automatica: una canzone compare sul sito solo dal giorno in "data", alle 10:00 ora italiana
+   (per farla uscire a un'altra ora aggiungi  ora: "18:00"  alla sua riga) */
+const uscita = s => { const d = String(s.data || ""); if (!d) return 0; const [y, m, g] = d.split("-").map(Number); const [h, mi] = String(s.ora || "10:00").split(":").map(Number); const t = Date.UTC(y, m - 1, g, h - 1, mi || 0); return isNaN(t) ? 0 : t + (m > 3 && m < 11 ? -3600000 : 0); };
+for (const a of ARTISTI) a.canzoni = a.canzoni.filter(s => uscita(s) <= Date.now());
+for (let i = ARTISTI.length - 1; i >= 0; i--) if (!ARTISTI[i].canzoni.length) ARTISTI.splice(i, 1);
+
+/* ordine automatico: canzoni e cantanti dal più recente */
+for (const a of ARTISTI) a.canzoni.sort((x, y) => String(y.data || "").localeCompare(String(x.data || "")));
+ARTISTI.sort((x, y) => String(y.canzoni[0].data || "").localeCompare(String(x.canzoni[0].data || "")));
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const driveId = u => { const m = String(u).match(/\/d\/([\w-]+)/) || String(u).match(/[?&]id=([\w-]+)/); return m ? m[1] : ""; };
+const iniz = n => n.split(/\s+/).map(w => w[0] || "").join("").slice(0, 2).toUpperCase();
+const playIco = '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="#b5161c" stroke-width="2.5"/><path d="M26 20 L46 32 L26 44 Z" fill="#e4dccb"/></svg>';
+
+const songCard = (s, art) => {
+  const id = driveId(s.drive);
+  return `<div class="song">
+    <div class="vid"><button class="play" type="button" data-id="${esc(id)}" aria-label="Guarda ${esc(s.titolo)}">${playIco}<em>tocca per guardare</em></button></div>
+    <h3>${esc(s.titolo)}</h3>
+    <span class="ext">${esc(art)} · <a href="${esc(s.drive)}" target="_blank" rel="noopener">apri su Drive</a></span>
+  </div>`;
+};
+
+document.getElementById("artisti").innerHTML = ARTISTI.map((a, i) => `
+  <details class="art"${i === 0 ? " open" : ""}>
+    <summary><span class="av" aria-hidden="true">${esc(iniz(a.nome))}</span><b>${esc(a.nome)}</b><span>${a.canzoni.length} ${a.canzoni.length === 1 ? "canzone" : "canzoni"}</span></summary>
+    <div class="songs">${a.canzoni.map(s => songCard(s, a.nome)).join("")}</div>
+  </details>`).join("");
+
+const tutte = ARTISTI.flatMap(a => a.canzoni.map(s => ({ ...s, art: a.nome }))).sort((x, y) => String(y.data || "").localeCompare(String(x.data || "")));
+document.getElementById("ultime").innerHTML = tutte.slice(0, 3).map(s => songCard(s, s.art)).join("");
+
+document.addEventListener("click", e => {
+  const b = e.target.closest(".play"); if (!b) return;
+  const id = b.dataset.id; if (!id) return;
+  const f = document.createElement("iframe");
+  f.src = `https://drive.google.com/file/d/${id}/preview`;
+  f.allow = "autoplay; fullscreen"; f.allowFullscreen = true; f.title = "Video di Scarabocchio";
+  b.replaceWith(f);
+});
+
+/* link */
+const set = (id, h) => { const el = document.getElementById(id); if (el) el.href = h; };
+set("ig", CONFIG.instagram); set("ig2", CONFIG.instagram); set("tt", CONFIG.tiktok); set("yt", CONFIG.youtube);
+set("paga10", CONFIG.canzone); set("paga-libero", CONFIG.sostieni);
+for (const a of ["ig","ig2","tt","yt","paga10","paga-libero"]) { const el = document.getElementById(a); el.target = "_blank"; el.rel = "noopener"; }
+
+/* nota PayPal */
+const F = ["f-art", "f-tit", "f-nom", "f-ded"].map(id => document.getElementById(id));
+const nota = document.getElementById("nota"), err = document.getElementById("f-err"), ok = document.getElementById("copiato");
+const testo = () => {
+  const [a, t, n, d] = F.map(x => x.value.trim());
+  if (!a && !t && !n) return "";
+  return `Canzone per Scarabocchio\nCantante: ${a}\nCanzone: ${t}\nDa: ${n}` + (d ? `\nDedica: ${d}` : "");
+};
+const agg = () => { const t = testo(); nota.textContent = t || "Compila il modulo e qui comparirà la nota da incollare su PayPal."; err.textContent = ""; ok.textContent = ""; try { localStorage.setItem("sc-req", JSON.stringify(F.map(x => x.value))); } catch (_) {} };
+try { const v = JSON.parse(localStorage.getItem("sc-req") || "null"); if (Array.isArray(v)) v.forEach((x, i) => F[i] && (F[i].value = x)); } catch (_) {}
+F.forEach(x => x.addEventListener("input", agg)); agg();
+const valida = () => { const miss = ["Cantante", "Canzone", "Nome"].filter((_, i) => !F[i].value.trim()); if (miss.length) { err.textContent = "Manca: " + miss.join(", ") + "."; err.style.color = "#f08a80"; return false; } return true; };
+document.getElementById("copia").addEventListener("click", async () => {
+  if (!valida()) return;
+  try { await navigator.clipboard.writeText(testo()); ok.textContent = "Nota copiata. Ora incollala su PayPal."; }
+  catch (_) { const r = document.createRange(); r.selectNodeContents(nota); const s = getSelection(); s.removeAllRanges(); s.addRange(r); ok.textContent = "Ho selezionato la nota: copiala tenendo premuto sul testo."; }
+});
+document.getElementById("paga10").addEventListener("click", e => { if (!valida()) e.preventDefault(); });
+
+/* pagine */
+const pagine = ["home", "chi-e", "canzoni", "richiedi", "sostieni"];
+const vai = () => {
+  const h = location.hash.slice(1), p = pagine.includes(h) ? h : "home";
+  for (const id of pagine) document.getElementById(id).classList.toggle("on", id === p);
+  document.querySelectorAll("nav a").forEach(a => { if (a.getAttribute("href") === "#" + p) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  scrollTo(0, 0);
+};
+addEventListener("hashchange", vai); vai();
+}
+</script>
+</body>
+</html>
