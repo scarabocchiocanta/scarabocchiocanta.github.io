@@ -320,7 +320,37 @@ const ARTISTI = [
     { titolo: "Questa domenica", drive: D("16Z2gFv2nrxOe_59zWbaQsx9Ii9TUR_Fk"), data: "2026-11-14" }
   ]}
 ];
-/* ============================== */
+/* Copertine: ID del video su Drive -> ID della sua copertina su Drive.
+   Se un video non è in elenco, il sito usa il primo fotogramma del video. */
+const COPERTINE = {
+  "17FhhWongJ7l1tvI0gruJPzMTCqte2YYP": "13FqaQrCSkcOUXq5YBtlPKuS8s-t0CecK",
+  "1O_vuCerBXn8kz8cPQBx__nhqiFulUbTN": "17ru9lCKHEuqK2iY7kpDMFr2VSsWGYEGb",
+  "1PiBXs7vO0fQF0g8xBCtHkBFC2NjFoWUU": "1e70v7RsZxJlF7-Vq6kk5Z7Cf9voU72hc",
+  "1MgVvbX_2VvoFf2y7bdzkPRr2Qx5g6WmT": "1s3mk0loDHchWV3OrgBOtYxeQwR_wHdie",
+  "1Noa5bSWiSpFBq60UXeo_3wY8t7f1XHVH": "1mUCtaM2dMqWnzqPiCt5bYhkl32N-FRfy",
+  "1VaiZMtr_36HUuNW4ChtnxkOmsJcVvaTR": "1hpjFHLoLDPQOdT3mtOYi_4QezDTvGRSM",
+  "1gmkqaYZv2OLRtiLoPGYNf202rfzVkbji": "1Bv4qQA6W1fjYc0hJxaNVYb_6ZBJ8RCOk",
+  "1Ft3oM-gAazutJBK5QuSN9P4VbRJoFA6g": "1jFzeEb35oPDq1QPXwpRQNJrqpqUvH8fN",
+  "12LeEcdFJ3A23gxWf2yDQ3q_0PTw5NmAx": "1uPMUDTtBQJtA5tHxnW19ihFoMWrd96Mt",
+  "1UJTFRV6Kr-9p5t3psMGpJ81-pfzLfDv5": "1E1QBV0DaibSp-ALeRpYMVUPwgD1LQeWo",
+  "17Ogd6ko5hRU2kF9Lk_4JfOemU6KY1Quz": "1SmzHEJqVD28d9uXa9lCbucf0FTjPtJtP",
+  "15T2iJ5QdVc4K0_3aNjV11L9UNKMEyi_g": "1k2AICSpwkNgetMYQAZh0as1Wi0jdaVo0",
+  "1RE4itM_QSz_mfsfzrgz8mHB1_zkwdhxH": "1OoiyTnXPACWbtS2pNehWvnBUzgbIMzqo",
+  "1SQ8ki95Vfx-Cmj7VcogFCIgArf0ssXIv": "1nUcxuQkE8sF3aE52AFAUAddx3JOELSW3",
+  "1kW1AbAHoYqvm1Ev1kQyo1u9AApcB-jFD": "1ZgAKZzmoYkX1DdXHeMS1-f4l1Uvj7-XQ",
+  "1DHZ5bBSiG59abvtoVzY9nLWxSEns6z69": "1ch0F2VUHpQQemoJOWlVQtUwp27Gvr_OX",
+  "1r3VuhzlJESjTXY8V5wT8eaKC2LC9Ranz": "1I9QjO7RqJ95L6DubtxodHewEBwMlSnXK",
+  "1qCuJcMWMAYw86qe8JTtgnSK_Ghl-HZs9": "1X8NDBmf4boLf_C8s46qqbUunmecPaKPG",
+  "1IEqK5qBFwxv4mbf0apwAgZs03JWcNdt1": "1c-ieG5_LGb1GvnRU9Qo2HNK084V0SIg_",
+  "14mPXQ-TdJ1-_H5JQE5TT3sMmQjYTKOzd": "1i2EOq-7Mh05JaJGiEmUzoQzaoJLymiU9",
+  "1gA8_QFEHsWrjNElII4ImxuuPgNca9ujC": "1bubEC2eO6kJDW9VErtk0_IurkCiOYiy5",
+  "11cOd3hlzjFluyZnv_h63GJV3_ClpDpon": "1Pf0CpKFH7-xQuceTQa6Wj8dp-kEXoO09",
+  "1HHSUBgaF0uFdANxWfc6SLhYySzWNhxOf": "1mKyhilewmRKlfF89RElBGf9zF9rslpeV",
+  "1BWSLDvhNZETsOhtVtfiW2qjnqUMUOpHv": "1si0Hzpr71KA77TymizPrUKbkp229ff_a",
+  "1iI5SRIM0ftZ2s-lBai2trHTJyh8Hc8Lh": "1XU0LoCFOv-kJt9vPYTTfXsD3Lsq48PGh",
+  "1T2RoMdLNFZBMtNJzhMyiPGOT5lxL_7vK": "1c16QrWla_7MO-QRtv_PDUS6MJCjPPDLm",
+  "1B-V3YlFHA4f8drZsrWx__bKv5WD8BFFk": "1BCzr9N5CFXI7PuG8VKn0YOeRyu28vr0b"
+};
 
 /* uscita automatica: una canzone compare sul sito solo dal giorno in "data", alle 10:00 ora italiana
    (per farla uscire a un'altra ora aggiungi  ora: "18:00"  alla sua riga) */
@@ -340,7 +370,7 @@ const playIco = '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy=
 const songCard = (s, art) => {
   const id = driveId(s.drive);
   return `<div class="song">
-    <div class="vid"><button class="play" type="button" data-id="${esc(id)}" aria-label="Guarda ${esc(s.titolo)}">${playIco}<em>tocca per guardare</em></button></div>
+    <div class="vid"><img loading="lazy" referrerpolicy="no-referrer" src="https://drive.google.com/thumbnail?id=${esc(COPERTINE[id] || id)}&sz=w480" alt="" onerror="this.remove()" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><button class="play" type="button" data-id="${esc(id)}" aria-label="Guarda ${esc(s.titolo)}" style="background:linear-gradient(#0c0c0c22,#0c0c0cbb)">${playIco}<em>tocca per guardare</em></button></div>
     <h3>${esc(s.titolo)}</h3>
     <span class="ext">${esc(art)}</span>
   </div>`;
