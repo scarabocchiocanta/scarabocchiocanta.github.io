@@ -342,7 +342,7 @@ const songCard = (s, art) => {
   return `<div class="song">
     <div class="vid"><button class="play" type="button" data-id="${esc(id)}" aria-label="Guarda ${esc(s.titolo)}">${playIco}<em>tocca per guardare</em></button></div>
     <h3>${esc(s.titolo)}</h3>
-    <span class="ext">${esc(art)} · <a href="${esc(s.drive)}" target="_blank" rel="noopener">apri su Drive</a></span>
+    <span class="ext">${esc(art)}</span>
   </div>`;
 };
 
