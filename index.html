@@ -430,8 +430,14 @@ const vai = () => {
   document.querySelectorAll("nav a").forEach(a => { if (a.getAttribute("href") === "#" + p) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   scrollTo(0, 0);
 };
-addEventListener("hashchange", vai); vai();
+/* statistiche (GoatCounter): conta ogni pagina e i tocchi su play e PayPal */
+window.goatcounter = { path: p => p + location.hash };
+document.getElementById("paga10").dataset.goatcounterClick = "paypal-canzone-20";
+document.getElementById("paga-libero").dataset.goatcounterClick = "paypal-sostieni";
+document.querySelectorAll(".play").forEach(b => { b.dataset.goatcounterClick = "play-" + (b.getAttribute("aria-label") || "").replace("Guarda ", ""); });
+addEventListener("hashchange", () => { vai(); if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: location.pathname + location.hash }); }); vai();
 }
 </script>
+<script data-goatcounter="https://scarabocchiocanta.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
